@@ -1,46 +1,56 @@
-import sys
-import os 
+import unittest
+# Giả sử hàm determine_winner nằm trong file main.py
 from main import determine_winner
 
+class TestTournamentLogic(unittest.TestCase):
 
+    def test_team_a_wins(self):
+        """Test case 1: Đội A thắng (score_a > score_b)"""
+        match = {
+            "match_id": "M01",
+            "team_a": "T1",
+            "team_b": "GenG",
+            "score_a": 2,
+            "score_b": 0,
+            "status": "Completed"
+        }
+        self.assertEqual(determine_winner(match), "T1")
 
-def run_tests():
-    print("--- ĐANG CHẠY KIỂM THỬ ---")
+    def test_match_draw(self):
+        """Test case 2: Trận đấu hòa (score_a == score_b và đã hoàn thành)"""
+        match = {
+            "match_id": "M02",
+            "team_a": "JDG",
+            "team_b": "BLG",
+            "score_a": 1,
+            "score_b": 1,
+            "status": "Completed"
+        }
+        self.assertEqual(determine_winner(match), "Draw")
 
-    # Test 1: Đội A thắng
-    match1 = {
-        "team_a": "T1",
-        "team_b": "GenG",
-        "score_a": 2,
-        "score_b": 0,
-        "status": "Completed",
-    }
-    result1 = determine_winner(match1)
-    assert result1 == "T1", f"Test 1 thất bại: Mong đợi T1, nhận được {result1}"
-    print("Test 1: Đội A thắng - OK")
+    def test_match_pending(self):
+        """Test case 3: Trận đấu chưa diễn ra (status = "Pending")"""
+        match = {
+            "match_id": "M03",
+            "team_a": "G2",
+            "team_b": "FNC",
+            "score_a": 0,
+            "score_b": 0,
+            "status": "Pending"
+        }
+        self.assertEqual(determine_winner(match), "Not Started")
 
-    # Test 2: Trận hòa
-    match2 = {
-        "team_a": "T1",
-        "team_b": "GenG",
-        "score_a": 1,
-        "score_b": 1,
-        "status": "Completed",
-    }
-    result2 = determine_winner(match2)
-    assert result2 == "Draw", f"Test 2 thất bại: Mong đợi Draw, nhận được {result2}"
-    print("Test 2: Trận hòa - OK")
+    def test_team_b_wins(self):
+        """Test case bổ sung: Đội B thắng"""
+        match = {
+            "match_id": "M04",
+            "team_a": "T1",
+            "team_b": "GenG",
+            "score_a": 1,
+            "score_b": 2,
+            "status": "Completed"
+        }
+        self.assertEqual(determine_winner(match), "GenG")
 
-    # Test 3: Trận chưa đấu
-    match3 = {"status": "Pending"}
-    result3 = determine_winner(match3)
-    assert (
-        result3 == "Not Started"
-    ), f"Test 3 thất bại: Mong đợi Not Started, nhận được {result3}"
-    print("Test 3: Trận chưa diễn ra - OK")
-
-    print("\n=> TẤT CẢ CÁC BÀI KIỂM THỬ ĐỀU THÀNH CÔNG!")
-
-
-if __name__ == "__main__":
-    run_tests()
+if __name__ == '__main__':
+    unittest.main()
